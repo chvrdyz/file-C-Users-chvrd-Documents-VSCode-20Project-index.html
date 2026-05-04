@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>WasteWise PH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>WasteWise PH</h1>
+        <p id="subtitle">SDG 12: Responsible Consumption and Production</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+        <button class="icon-btn" id="openProfileBtn" aria-label="Open profile">👤</button>
+      </div>
+    </header>
+
+    <section class="dashboard">
+      <div class="dash-card">
+        <span class="dash-label">Eco-Coins</span>
+        <strong id="coinsDisplay">120</strong>
+      </div>
+      <div class="dash-card">
+        <span class="dash-label">Reports</span>
+        <strong id="reportsDisplay">0</strong>
+      </div>
+      <div class="dash-card">
+        <span class="dash-label">Completed</span>
+        <strong id="completedDisplay">0</strong>
+      </div>
+    </section>
+
+    <main>
+      <section class="screen active" id="homeScreen">
+        <div class="hero">
+          <div>
+            <h2 id="greeting">Help keep your barangay clean and earn rewards!</h2>
+            <p>Report waste, learn segregation, and collect Eco-Coins.</p>
+          </div>
+          <div class="hero-icon">♻️</div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="small-action" data-target="reportScreen">+ New Report</button>
+          <button class="small-action" data-target="learnScreen">Waste Guide</button>
+          <button class="small-action" data-target="rewardsScreen">Redeem</button>
+        </div>
+
+        <div class="section-head">
+          <h3>Main Features</h3>
+          <button class="text-btn" data-target="reportHistoryScreen">View All</button>
+        </div>
+
+        <div class="card-grid">
+          <button class="feature-card" data-target="reportScreen">
+            <span class="feature-icon">📸</span>
+            <span class="feature-title">Report Waste</span>
+            <span class="feature-desc">Report overflowing trash, illegal dumping, or clogged drains.</span>
+          </button>
+
+          <button class="feature-card" data-target="learnScreen">
+            <span class="feature-icon">♻️</span>
+            <span class="feature-title">Learn Segregation</span>
+            <span class="feature-desc">Find out what belongs in biodegradable, recyclable, and residual bins.</span>
+          </button>
+
+          <button class="feature-card" data-target="rewardsScreen">
+            <span class="feature-icon">⭐</span>
+            <span class="feature-title">My Rewards</span>
+            <span class="feature-desc">Redeem Eco-Coins for load, school items, and partner deals.</span>
+          </button>
+        </div>
+
+        <div class="info-box">
+          <strong>Today’s tip:</strong> Clean and dry recyclables before bringing them to the MRF.
+        </div>
+      </section>
+
+      <section class="screen" id="reportScreen">
+        <div class="screen-header">
+          <button class="back-btn" data-target="homeScreen">←</button>
+          <h2>Report Waste</h2>
+        </div>
+
+        <form id="reportForm" class="form-card">
+          <label>
+            Barangay
+            <select id="barangay" required>
+              <option value="">Select Barangay</option>
+              <option>Barangay Sto. Nino</option>
+              <option>Barangay San Jose</option>
+              <option>Barangay Sta. Maria</option>
+              <option>Barangay Tigidingskie</option>
+              <option>Barangay Balangasan</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            Location details
+            <input type="text" id="locationDetails" placeholder="Street / landmark" required />
+          </label>
+
+          <div class="field-group">
+  <span>Problem type</span>
+  <div class="problem-list">
+    <div class="problem-item">
+      <div class="problem-text">Overflowing trash bin</div>
+      <button type="button" class="select-btn" data-value="Overflowing trash bin">Select</button>
+    </div>
+    <div class="problem-item">
+      <div class="problem-text">Illegal dumping</div>
+      <button type="button" class="select-btn" data-value="Illegal dumping">Select</button>
+    </div>
+    <div class="problem-item">
+      <div class="problem-text">Clogged drain / canal</div>
+      <button type="button" class="select-btn" data-value="Clogged drain / canal">Select</button>
+    </div>
+  </div>
+  <input type="hidden" id="problemType" required />
+</div>
+
+          <label>
+            Priority level
+            <select id="priority" required>
+              <option value="Normal">Normal</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </label>
+
+          <label>
+            Photo upload
+            <input type="file" id="photoUpload" accept="image/*" />
+          </label>
+
+          <div class="photo-preview hidden" id="photoPreviewWrap">
+            <img id="photoPreview" alt="Uploaded preview" />
+          </div>
+
+          <label>
+            Additional note
+            <textarea id="note" rows="4" placeholder="Add extra details here..."></textarea>
+          </label>
+
+          <button type="submit" class="primary-btn">Submit Report</button>
+        </form>
+
+        <div class="success-banner hidden" id="reportSuccess"></div>
+      </section>
+
+      <section class="screen" id="learnScreen">
+        <div class="screen-header">
+          <button class="back-btn" data-target="homeScreen">←</button>
+          <h2>Waste Segregation Guide</h2>
+        </div>
+
+        <label class="search-box">
+          Search waste type
+          <input type="text" id="guideSearch" placeholder="Type plastic, paper, food..." />
+        </label>
+
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="biodegradable">Biodegradable</button>
+          <button class="filter-btn" data-filter="recyclable">Recyclable</button>
+          <button class="filter-btn" data-filter="residual">Residual</button>
+        </div>
+
+        <div id="guideCards"></div>
+
+        <div class="info-box">
+          Always clean and dry recyclables before bringing them to the MRF.
+        </div>
+      </section>
+
+      <section class="screen" id="rewardsScreen">
+        <div class="screen-header">
+          <button class="back-btn" data-target="homeScreen">←</button>
+          <h2>My Rewards</h2>
+        </div>
+
+        <div class="points-card">
+          <div>
+            <p class="muted">Eco-Coins</p>
+            <h3 id="ecoCoins">120</h3>
+          </div>
+          <div class="coin-badge">⭐</div>
+        </div>
+
+        <p class="muted" id="coinMessage"></p>
+
+        <div class="reward-list" id="rewardList"></div>
+
+        <div class="history-card">
+          <h4>Recent Activities</h4>
+          <ul id="activityList"></ul>
+        </div>
+      </section>
+
+      <section class="screen" id="profileScreen">
+        <div class="screen-header">
+          <button class="back-btn" data-target="homeScreen">←</button>
+          <h2>Profile</h2>
+        </div>
+
+        <form id="profileForm" class="form-card">
+          <label>
+            Name
+            <input type="text" id="profileName" placeholder="Enter your name" />
+          </label>
+
+          <label>
+            Barangay
+            <input type="text" id="profileBarangay" placeholder="Enter your barangay" />
+          </label>
+
+          <label>
+            Eco-Coins
+            <input type="number" id="profileCoins" min="0" />
+          </label>
+
+          <div class="button-row">
+            <button type="submit" class="primary-btn">Save Profile</button>
+            <button type="button" class="secondary-btn" id="resetDataBtn">Reset Data</button>
+          </div>
+        </form>
+
+        <div class="info-box">
+          Your profile and app progress are saved in the browser.
+        </div>
+      </section>
+
+      <section class="screen" id="reportHistoryScreen">
+        <div class="screen-header">
+          <button class="back-btn" data-target="homeScreen">←</button>
+          <h2>Report History</h2>
+        </div>
+
+        <div id="historyList" class="history-stack"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-target="homeScreen">Home</button>
+      <button class="nav-btn" data-target="reportScreen">Report</button>
+      <button class="nav-btn" data-target="learnScreen">Guide</button>
+      <button class="nav-btn" data-target="rewardsScreen">Rewards</button>
+    </nav>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
